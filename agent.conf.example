@@ -1,0 +1,1 @@
+UserParameter=lab.net.raw,/usr/bin/python3 /opt/lab/collector.py eth0 1000
