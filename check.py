@@ -6,6 +6,7 @@ with TemporaryDirectory() as temp:
     base = Path(temp) / "eth0"
     stats = base / "statistics"
     stats.mkdir(parents=True)
+    (base / "ifindex").write_text("7")
     (base / "operstate").write_text("up")
     for name in ("rx_bytes", "tx_bytes", "rx_errors", "tx_errors"):
         (stats / name).write_text("0")
@@ -18,4 +19,7 @@ with TemporaryDirectory() as temp:
     assert rates(after, dict(before, time=after["time"] + 60)) is None
     assert rates(before, before) is None
     assert rates(before, dict(after, capacity=100000000)) is None
+    assert rates(before, dict(after, ifindex=8)) is None
+    assert rates(before, dict(after, time=before["time"] - 5)) is None
+    assert rates(before, dict(after, interface="eth1")) is None
     print("90% full-duplex peak, 2 errors/s and discontinuity checks passed")

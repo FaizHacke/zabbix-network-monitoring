@@ -33,3 +33,11 @@ The two thresholds prevent repeated alerts near 85%. Compare directions independ
 ## Acceptance drill
 
 On a disposable host observe a baseline plus five complete intervals. Verify the first rate needs two samples. Stop the lab collector and expect stale data after five minutes. Restore it and check timestamps before closing the alert. The offline fixture validates arithmetic only. Configure and test triggers in your own Zabbix instance.
+
+## Interpret a sample
+
+A 6,750,000,000-byte increase in 60 seconds equals 900,000,000 bits per second. On a 1,000 Mbps full-duplex link that direction is at 90%. An 800 Mbps return stream makes the peak directional load 90%, not 170%.
+
+The collector now includes the kernel interface index (ifindex). The offline comparison returns no rate if the index changes, even when the interface name is reused. The master JSON includes this field automatically. To track it in Zabbix add an unsigned dependent item lab.ifindex with JSONPath `$.ifindex`. Review index changes before interpreting spikes.
+
+The host must expose /sys/class/net, including ifindex and the statistics files. Restricted containers may omit this mount. In that case the collector exits with an error instead of sending a zero reading.
